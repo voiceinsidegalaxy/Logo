@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquid Glass Icons</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+    background: #05050a;
+  }
+
+  /* Яркий фон, чтобы стекло реально преломляло и размывало его */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+  }
+  body::before {
+    width: 55vw; height: 55vw; left: -10vw; top: -10vw;
+    background: radial-gradient(circle, #ff3b30 0%, transparent 60%);
+    opacity: .55;
+  }
+  body::after {
+    width: 60vw; height: 60vw; right: -15vw; bottom: -15vw;
+    background: radial-gradient(circle, #ffcc00 0%, transparent 60%);
+    opacity: .45;
+  }
+
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 760px;
+    width: 100%;
+  }
+
+  /* ===== Плашка-иконка в стиле жидкого стекла ===== */
+  .glass {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 34px;
+    overflow: hidden;
+    cursor: pointer;
+
+    /* тело стекла */
+    background: linear-gradient(135deg,
+                rgba(255,255,255,.14) 0%,
+                rgba(255,255,255,.05) 45%,
+                rgba(255,255,255,.10) 100%);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+
+    /* рамка + блики + тень (как в референсе, но богаче) */
+    border: 1.5px solid rgba(255,255,255,.22);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.5),     /* верхний блик */
+      inset 0 -14px 28px rgba(0,0,0,.35),       /* нижняя глубина */
+      inset 0 0 0 1px rgba(255,255,255,.05),    /* тонкая внутренняя линия */
+      0 24px 50px rgba(0,0,0,.55);              /* падающая тень */
+
+    transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                box-shadow .35s ease;
+  }
+
+  /* диагональный глянец поверх стекла */
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg,
+      rgba(255,255,255,.35) 0%,
+      rgba(255,255,255,0) 30%,
+      rgba(255,255,255,0) 70%,
+      rgba(255,255,255,.12) 100%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* картинка: чёрный фон исчезает, цветные буквы остаются */
+  .glass img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: lighten;   /* <- магия для чёрного фона */
+    z-index: 2;
+    transition: transform .35s ease;
+  }
+
+  /* подпись под иконкой (можно убрать) */
+  .glass span.label {
+    position: absolute;
+    bottom: 14px; left: 0; right: 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: rgba(255,255,255,.75);
+    text-shadow: 0 2px 8px rgba(0,0,0,.6);
+    z-index: 4;
+  }
+
+  /* hover-свечение в цвете каждой иконки */
+  .glass:hover { transform: translateY(-8px) scale(1.03); }
+  .glass:hover img { transform: scale(1.06); }
+
+  .glass.red:hover    { box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,59,48,.45); }
+  .glass.yellow:hover { box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,204,0,.45); }
+  .glass.white:hover  { box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,255,255,.40); }
+
+  .glass:active { transform: scale(.97); }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .glass { border-radius: 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="grid">
+    <div class="glass red">
+      <img src="rec.png" alt="Rec">
+      <span class="label">Rec.</span>
+    </div>
+
+    <div class="glass yellow">
+      <img src="note.png" alt="Note">
+      <span class="label">Note</span>
+    </div>
+
+    <div class="glass white">
+      <img src="labs.png" alt="Labs">
+      <span class="label">Labs</span>
+    </div>
+  </div>
+
+</body>
+</html>
