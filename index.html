@@ -99,19 +99,6 @@
     transition: transform .35s ease;
   }
 
-  /* подпись под иконкой */
-  .glass .label {
-    position: absolute;
-    bottom: 14px; left: 0; right: 0;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .4px;
-    color: rgba(255,255,255,.75);
-    text-shadow: 0 2px 8px rgba(0,0,0,.6);
-    z-index: 4;
-  }
-
   /* hover */
   .glass:hover { transform: translateY(-8px) scale(1.03); }
   .glass:hover img { transform: scale(1.06); }
@@ -133,17 +120,14 @@
   <div class="grid">
     <div class="glass red">
       <img src="Rec.png" alt="Rec">
-      <span class="label">Rec.</span>
     </div>
 
     <div class="glass yellow">
       <img src="Note.png" alt="Note">
-      <span class="label">Note</span>
     </div>
 
     <div class="glass white">
       <img src="Lab.png" alt="Lab">
-      <span class="label">Labs</span>
     </div>
   </div>
 
