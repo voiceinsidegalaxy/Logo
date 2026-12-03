@@ -9,7 +9,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -19,7 +19,7 @@
     background: #05050a;
   }
 
-  /* Яркий фон, чтобы стекло реально преломляло и размывало его */
+  /* Цветной фон, чтобы стекло реально размывало и преломляло */
   body::before, body::after {
     content: '';
     position: fixed;
@@ -56,7 +56,6 @@
     overflow: hidden;
     cursor: pointer;
 
-    /* тело стекла */
     background: linear-gradient(135deg,
                 rgba(255,255,255,.14) 0%,
                 rgba(255,255,255,.05) 45%,
@@ -64,19 +63,17 @@
     backdrop-filter: blur(26px) saturate(180%);
     -webkit-backdrop-filter: blur(26px) saturate(180%);
 
-    /* рамка + блики + тень (как в референсе, но богаче) */
     border: 1.5px solid rgba(255,255,255,.22);
     box-shadow:
-      inset 0 1px 1px rgba(255,255,255,.5),     /* верхний блик */
-      inset 0 -14px 28px rgba(0,0,0,.35),       /* нижняя глубина */
-      inset 0 0 0 1px rgba(255,255,255,.05),    /* тонкая внутренняя линия */
-      0 24px 50px rgba(0,0,0,.55);              /* падающая тень */
+      inset 0 1px 1px rgba(255,255,255,.5),
+      inset 0 -14px 28px rgba(0,0,0,.35),
+      inset 0 0 0 1px rgba(255,255,255,.05),
+      0 24px 50px rgba(0,0,0,.55);
 
-    transition: transform .35s cubic-bezier(.2,.8,.2,1),
-                box-shadow .35s ease;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
   }
 
-  /* диагональный глянец поверх стекла */
+  /* диагональный глянец */
   .glass::before {
     content: '';
     position: absolute;
@@ -97,13 +94,13 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    mix-blend-mode: lighten;   /* <- магия для чёрного фона */
+    mix-blend-mode: lighten;
     z-index: 2;
     transition: transform .35s ease;
   }
 
-  /* подпись под иконкой (можно убрать) */
-  .glass span.label {
+  /* подпись под иконкой */
+  .glass .label {
     position: absolute;
     bottom: 14px; left: 0; right: 0;
     text-align: center;
@@ -115,7 +112,7 @@
     z-index: 4;
   }
 
-  /* hover-свечение в цвете каждой иконки */
+  /* hover */
   .glass:hover { transform: translateY(-8px) scale(1.03); }
   .glass:hover img { transform: scale(1.06); }
 
@@ -126,7 +123,7 @@
   .glass:active { transform: scale(.97); }
 
   @media (max-width: 640px) {
-    .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid { gap: 16px; }
     .glass { border-radius: 24px; }
   }
 </style>
@@ -135,17 +132,17 @@
 
   <div class="grid">
     <div class="glass red">
-      <img src="rec.png" alt="Rec">
+      <img src="Rec.png" alt="Rec">
       <span class="label">Rec.</span>
     </div>
 
     <div class="glass yellow">
-      <img src="note.png" alt="Note">
+      <img src="Note.png" alt="Note">
       <span class="label">Note</span>
     </div>
 
     <div class="glass white">
-      <img src="labs.png" alt="Labs">
+      <img src="Lab.png" alt="Lab">
       <span class="label">Labs</span>
     </div>
   </div>
